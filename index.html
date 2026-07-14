@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>书店管理员后台</title>
+    <style>
+        .box{border:1px solid #aaa; padding:15px; margin:10px; width:750px}
+        textarea{width:100%; height:140px; margin-top:8px}
+        button{margin:4px 6px; padding:4px 12px; cursor:pointer}
+        input{margin:5px; padding:4px; width:200px}
+        h4{margin:8px 0}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h4>管理员登录（获取Token）</h4>
+        <div>账号：<input id="acc" value="admin"></div>
+        <div>密码：<input id="pwd" type="password" value="123456"></div>
+        <button onclick="login()">登录</button>
+        <div>当前Token：<span id="tokenShow">未登录</span></div>
+    </div>
+
+    <div class="box">
+        <h4>图书查询（分页/模糊搜索）</h4>
+        <input placeholder="关键词" id="key">
+        <input placeholder="页码" id="page" value="1">
+        <button onclick="getBookList()">查询图书列表</button>
+    </div>
+
+    <div class="box">
+        <h4>新增图书</h4>
+        <div>书名：<input id="bName"></div>
+        <div>作者：<input id="bAuthor"></div>
+        <div>价格：<input id="bPrice"></div>
+        <button onclick="addBook()">新增</button>
+    </div>
+
+    <div class="box">
+        <h4>修改图书</h4>
+        <div>图书ID：<input id="editId"></div>
+        <div>新书名：<input id="editName"></div>
+        <div>新作者：<input id="editAuthor"></div>
+        <div>新价格：<input id="editPrice"></div>
+        <button onclick="updateBook()">修改</button>
+    </div>
+
+    <div class="box">
+        <h4>删除图书</h4>
+        <input placeholder="要删除的图书ID" id="delId">
+        <button onclick="delBook()">删除</button>
+    </div>
+
+    <div class="box">
+        <h4>接口返回结果</h4>
+        <textarea id="resBox"></textarea>
+    </div>
+
+<script>
+const baseUrl = "http://127.0.0.1:8000/api";
+let token = localStorage.getItem("admin_token") || "";
+document.getElementById("tokenShow").innerText = token;
+
+// 登录获取token
+async function login(){
+    const acc = document.getElementById("acc").value;
+    const pwd = document.getElementById("pwd").value;
+    const res = await fetch(`${baseUrl}/admin/login`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({account:acc, password:pwd})
+    })
+    const data = await res.json();
+    document.getElementById("resBox").value = JSON.stringify(data,null,2);
+    if(data.code === 0){
+        token = data.data.token;
+        localStorage.setItem("admin_token", token);
+        document.getElementById("tokenShow").innerText = token;
+    }
+}
+
+// 查询图书列表
+async function getBookList(){
+    const kw = document.getElementById("key").value;
+    const page = document.getElementById("page").value;
+    const res = await fetch(`${baseUrl}/book/list?page=${page}&keyword=${kw}`,{
+        headers:{"Authorization":`Bearer ${token}`}
+    })
+    const data = await res.json();
+    document.getElementById("resBox").value = JSON.stringify(data,null,2);
+}
+
+// 新增图书
+async function addBook(){
+    const name = document.getElementById("bName").value;
+    const author = document.getElementById("bAuthor").value;
+    const price = document.getElementById("bPrice").value;
+    const res = await fetch(`${baseUrl}/book/add`,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization":`Bearer ${token}`
+        },
+        body:JSON.stringify({book_name:name, author:author, price:Number(price)})
+    })
+    const data = await res.json();
+    document.getElementById("resBox").value = JSON.stringify(data,null,2);
+}
+
+// 修改图书
+async function updateBook(){
+    const bid = document.getElementById("editId").value;
+    const name = document.getElementById("editName").value;
+    const author = document.getElementById("editAuthor").value;
+    const price = document.getElementById("editPrice").value;
+    const res = await fetch(`${baseUrl}/book/update/${bid}`,{
+        method:"PUT",
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization":`Bearer ${token}`
+        },
+        body:JSON.stringify({book_name:name, author:author, price:Number(price)})
+    })
+    const data = await res.json();
+    document.getElementById("resBox").value = JSON.stringify(data,null,2);
+}
+
+// 删除图书
+async function delBook(){
+    const bid = document.getElementById("delId").value;
+    const res = await fetch(`${baseUrl}/book/del/${bid}`,{
+        method:"DELETE",
+        headers:{"Authorization":`Bearer ${token}`}
+    })
+    const data = await res.json();
+    document.getElementById("resBox").value = JSON.stringify(data,null,2);
+}
+</script>
+</body>
+</html>
