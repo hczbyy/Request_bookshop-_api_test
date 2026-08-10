@@ -1,0 +1,79 @@
+{
+  "d59c02cb82e8a562396458610c0ed837" : {
+    "statistic" : {
+      "failed" : 1,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "6687907780fa5d42",
+      "status" : "failed",
+      "statusDetails" : "AssertionError: id查找异常\nassert [{'author': '...price': 49.9}] == []\n  Left contains one more item: {'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}\n  Full diff:\n  - []\n  + [{'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}]",
+      "time" : {
+        "start" : 1783933275237,
+        "stop" : 1783933275241,
+        "duration" : 4
+      }
+    } ]
+  },
+  "e762482fb07c64671e32c1d4c1c16fd9" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "bdb6dd7112f2994d",
+      "status" : "passed",
+      "time" : {
+        "start" : 1783933275226,
+        "stop" : 1783933275230,
+        "duration" : 4
+      }
+    } ]
+  },
+  "776f86f1cfe7092ee68cca6453aecb44" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "13ae1658cc55745e",
+      "status" : "passed",
+      "time" : {
+        "start" : 1783933275215,
+        "stop" : 1783933275219,
+        "duration" : 4
+      }
+    } ]
+  },
+  "4d414ebfec8bf1075be503d2766a7346" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "26dab2d4edb54169",
+      "status" : "passed",
+      "time" : {
+        "start" : 1783933275204,
+        "stop" : 1783933275206,
+        "duration" : 2
+      }
+    } ]
+  }
+}

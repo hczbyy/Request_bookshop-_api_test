@@ -8,14 +8,7 @@ Request_bookshop-_api_test/
 ├── 书店系统搭建/          # 被测书店系统（FastAPI Mock 服务 + 简易前端）
 │   ├── main.py            # 后端：管理员登录、图书增删改查接口（SQLite）
 │   └── index.html         # 简易前端，方便抓包理解
-├── book_op.py             # 接口操作封装（登录、图书操作）
-├── public_session.py      # 公共请求封装（base_api）
-├── book.yaml              # 存放要加入书籍的信息（测试数据）
-├── id_pwd.yaml            # 存放不同的账号密码（登录接口异常用例）
-├── test_add_book.py       # 新增图书接口测试（POST）
-├── test_get_book.py       # 查询图书接口测试（GET）
-├── test_login.py          # 登录接口测试
-├── test_update_delete.py  # 修改/删除接口测试（PUT/DELETE）
+├── requests/              # 接口测试工程（测试脚本、测试数据、测试环境与报告）
 └── README.md
 ```
 
@@ -38,6 +31,22 @@ python main.py
 
 默认管理员账号：`admin` / `123456`。数据库文件 `book.db` 会在首次启动时自动创建。
 
-## 测试说明
+## requests（接口测试工程）
 
-测试脚本位于仓库根目录，通过 `book_op.py` 和 `public_session.py` 封装接口请求，覆盖登录、新增、查询、修改、删除接口，包含 Post、Get、Put、Delete 方法的练习。
+完整的接口测试项目，结构如下：
+
+```text
+requests/
+├── book_op.py             # 接口操作封装（登录、图书操作）
+├── public_session.py      # 公共请求封装（base_api）
+├── test_add_book.py       # 新增图书接口测试（POST）
+├── test_get_book.py       # 查询图书接口测试（GET）
+├── test_login.py          # 登录接口测试
+├── test_update_delete.py  # 修改/删除接口测试（PUT/DELETE）
+├── confirm/               # 测试数据（book.yaml 书籍信息、id_pwd.yaml 账号密码）
+├── server/                # 测试环境（含 main.py、web/index.html、book.db）
+├── report/                # Allure 测试报告
+└── allure-results/        # Allure 结果数据
+```
+
+测试通过 `book_op.py` 和 `public_session.py` 封装接口请求，覆盖登录、新增、查询、修改、删除接口，包含 Post、Get、Put、Delete 方法的练习。

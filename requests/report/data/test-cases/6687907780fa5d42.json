@@ -1,0 +1,107 @@
+{
+  "uid" : "6687907780fa5d42",
+  "name" : "test_no_book_by_id",
+  "fullName" : "test_get#test_no_book_by_id",
+  "historyId" : "d59c02cb82e8a562396458610c0ed837",
+  "time" : {
+    "start" : 1783933275237,
+    "stop" : 1783933275241,
+    "duration" : 4
+  },
+  "status" : "failed",
+  "statusMessage" : "AssertionError: id查找异常\nassert [{'author': '...price': 49.9}] == []\n  Left contains one more item: {'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}\n  Full diff:\n  - []\n  + [{'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}]",
+  "statusTrace" : "session = <book_op.login_web object at 0x0000021616C24FD0>, id = 2\n\n    @allure.feature(\"访问不存在的书\")\n    def test_no_book_by_id(session,id=2):\n        params = {\"id\": f\"{id}\"}\n        desp = session.search_book(params=params)\n>       assert desp[\"data\"] == [],\"id查找异常\"\nE       AssertionError: id查找异常\nE       assert [{'author': '...price': 49.9}] == []\nE         Left contains one more item: {'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}\nE         Full diff:\nE         - []\nE         + [{'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}]\n\ntest_get.py:40: AssertionError",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ {
+    "name" : "测试图书查询接口",
+    "time" : {
+      "start" : 1783933275233,
+      "stop" : 1783933275237,
+      "duration" : 4
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "hasContent" : false
+  } ],
+  "testStage" : {
+    "status" : "failed",
+    "statusMessage" : "AssertionError: id查找异常\nassert [{'author': '...price': 49.9}] == []\n  Left contains one more item: {'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}\n  Full diff:\n  - []\n  + [{'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}]",
+    "statusTrace" : "session = <book_op.login_web object at 0x0000021616C24FD0>, id = 2\n\n    @allure.feature(\"访问不存在的书\")\n    def test_no_book_by_id(session,id=2):\n        params = {\"id\": f\"{id}\"}\n        desp = session.search_book(params=params)\n>       assert desp[\"data\"] == [],\"id查找异常\"\nE       AssertionError: id查找异常\nE       assert [{'author': '...price': 49.9}] == []\nE         Left contains one more item: {'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}\nE         Full diff:\nE         - []\nE         + [{'author': '测试大佬', 'book_name': 'Python接口自动化', 'id': 1, 'price': 49.9}]\n\ntest_get.py:40: AssertionError",
+    "steps" : [ ],
+    "attachments" : [ {
+      "uid" : "5835ad8a9021f1ba",
+      "name" : "stdout",
+      "source" : "5835ad8a9021f1ba.txt",
+      "type" : "text/plain",
+      "size" : 15
+    } ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 1,
+    "shouldDisplayMessage" : true,
+    "hasContent" : true
+  },
+  "afterStages" : [ {
+    "name" : "测试图书查询接口::0",
+    "time" : {
+      "start" : 1783933275424,
+      "stop" : 1783933275424,
+      "duration" : 0
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "hasContent" : false
+  } ],
+  "labels" : [ {
+    "name" : "feature",
+    "value" : "访问不存在的书"
+  }, {
+    "name" : "suite",
+    "value" : "test_get"
+  }, {
+    "name" : "host",
+    "value" : "红尘作伴源源"
+  }, {
+    "name" : "thread",
+    "value" : "19096-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "test_get"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ {
+      "name" : "Product defects",
+      "matchedStatuses" : [ ],
+      "flaky" : false
+    } ],
+    "tags" : [ ]
+  },
+  "source" : "6687907780fa5d42.json",
+  "parameterValues" : [ ]
+}

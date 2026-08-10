@@ -1,0 +1,99 @@
+{
+  "uid" : "bdb6dd7112f2994d",
+  "name" : "test_no_book_by_keyword",
+  "fullName" : "test_get#test_no_book_by_keyword",
+  "historyId" : "e762482fb07c64671e32c1d4c1c16fd9",
+  "time" : {
+    "start" : 1783933275226,
+    "stop" : 1783933275230,
+    "duration" : 4
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ {
+    "name" : "测试图书查询接口",
+    "time" : {
+      "start" : 1783933275222,
+      "stop" : 1783933275225,
+      "duration" : 3
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "hasContent" : false
+  } ],
+  "testStage" : {
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ {
+      "uid" : "8af992ecd6f8bf6e",
+      "name" : "stdout",
+      "source" : "8af992ecd6f8bf6e.txt",
+      "type" : "text/plain",
+      "size" : 15
+    } ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 1,
+    "shouldDisplayMessage" : false,
+    "hasContent" : true
+  },
+  "afterStages" : [ {
+    "name" : "测试图书查询接口::0",
+    "time" : {
+      "start" : 1783933275230,
+      "stop" : 1783933275230,
+      "duration" : 0
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "hasContent" : false
+  } ],
+  "labels" : [ {
+    "name" : "feature",
+    "value" : "访问不存在的书"
+  }, {
+    "name" : "suite",
+    "value" : "test_get"
+  }, {
+    "name" : "host",
+    "value" : "红尘作伴源源"
+  }, {
+    "name" : "thread",
+    "value" : "19096-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "test_get"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "bdb6dd7112f2994d.json",
+  "parameterValues" : [ ]
+}

@@ -1,0 +1,41 @@
+[ {
+  "uid" : "13ae1658cc55745e",
+  "name" : "test_get_list",
+  "time" : {
+    "start" : 1783933275215,
+    "stop" : 1783933275219,
+    "duration" : 4
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "bdb6dd7112f2994d",
+  "name" : "test_no_book_by_keyword",
+  "time" : {
+    "start" : 1783933275226,
+    "stop" : 1783933275230,
+    "duration" : 4
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "6687907780fa5d42",
+  "name" : "test_no_book_by_id",
+  "time" : {
+    "start" : 1783933275237,
+    "stop" : 1783933275241,
+    "duration" : 4
+  },
+  "status" : "failed",
+  "severity" : "normal"
+}, {
+  "uid" : "26dab2d4edb54169",
+  "name" : "test_invalid_token",
+  "time" : {
+    "start" : 1783933275204,
+    "stop" : 1783933275206,
+    "duration" : 2
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]
